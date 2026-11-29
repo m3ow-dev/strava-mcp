@@ -14,6 +14,7 @@ It is a single Go binary with no runtime dependencies. It works with any MCP cli
 
 | | |
 |---|---|
+| Current release | 1.3.0 (tag `v1.3.0`) |
 | Runtime | Go 1.25 or newer, single static binary (`strava-mcp`) |
 | Dependencies | One: the official [Go MCP SDK](https://github.com/modelcontextprotocol/go-sdk) |
 | Tools | 27 |
@@ -220,6 +221,8 @@ The server logs to stderr only; stdout carries the protocol. `LOG_LEVEL=debug` m
 ```sh
 go install github.com/m3ow-dev/strava-mcp/cmd/strava-mcp@latest
 ```
+
+`@latest` resolves to the newest release tag; `strava-mcp version` reports it. To pin a version, replace `@latest` with `@v1.3.0`.
 
 ### Build from source
 

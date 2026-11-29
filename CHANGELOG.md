@@ -8,7 +8,7 @@ The project has two eras. Releases up to 1.2.1 are the TypeScript server by
 server, maintained by [m3ow](https://github.com/m3ow-dev) at
 [m3ow-dev/strava-mcp](https://github.com/m3ow-dev/strava-mcp).
 
-## Unreleased — the Go server
+## 1.3.0 — 2026-11-29
 
 The first version of the server written in Go.
 
