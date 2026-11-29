@@ -1,20 +1,17 @@
-# Dependencies
-node_modules/
-
 # Build output
-dist/
+/bin/
+/dist/
+/strava-mcp
 
 # Environment variables
 .env
 
 # Log files
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+*.log
 
 # Editor directories and files
-.idea
-.vscode
+.idea/
+.vscode/
 *.suo
 *.ntvs*
 *.njsproj
@@ -24,6 +21,8 @@ yarn-error.log*
 # Cursor IDE files
 .cursor/
 *.mdc
-cursor_rules.json 
+cursor_rules.json
+
+# Local secrets
 .mcpregistry_registry_token
 .mcpregistry_github_token

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Registers this repository's MCP server with OpenCode, so the Strava tools
+  // are available in every session opened in this directory.
+  //
+  // `go run` compiles the server the first time (a few seconds; the result is
+  // cached), then behaves like a normal binary. If you prefer a prebuilt
+  // binary, run `make build` and change "command" to ["./bin/strava-mcp"].
+  //
+  // Credentials come from the environment, a .env file in this directory, or
+  // ~/.config/strava-mcp/config.json (written by the connect-strava tool).
+  "mcp": {
+    "servers": {
+      "strava": {
+        "type": "local",
+        "command": ["go", "run", "./cmd/strava-mcp"],
+        // Headroom for the first, uncached compilation.
+        "timeout": { "startup": 60000 }
+      }
+    }
+  }
+}

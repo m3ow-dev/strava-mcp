@@ -1,48 +1,65 @@
-# Troubleshooting JSONRPC Error After Package Name Change
+# Troubleshooting the Server in OpenCode
 
-If you're getting `JSONRPC.ProtocolTransportError fout 3` after updating to `@r-huijts/strava-mcp-server`, try these steps:
+If `opencode mcp list` does not show `✓ strava connected`, work through these steps.
 
-## Step 1: Clear npx Cache
+## Step 1: See What OpenCode Knows
 
-The old package might be cached. Clear it:
-
-```bash
-rm -rf ~/.npm/_npx
+```sh
+opencode mcp list
 ```
 
-## Step 2: Verify Your Claude Desktop Config
+- The server is missing: it is not configured for this project. Add it with `opencode mcp add strava -- strava-mcp` (plus `--global` for every project), or rely on the `opencode.jsonc` in this repository when you work inside the checkout.
+- `needs authentication`: only remote servers need that; this one is a local command.
+- It is listed but not connected: continue below.
 
-Make sure your `~/Library/Application Support/Claude/claude_desktop_config.json` has:
+## Step 2: Run the Command by Hand
 
-```json
-{
-  "mcpServers": {
-    "strava": {
-      "command": "npx",
-      "args": ["-y", "@r-huijts/strava-mcp-server"]
-    }
-  }
-}
+Run exactly what the configuration says. With the binary installed that is:
+
+```sh
+strava-mcp
 ```
 
-**Important:** Remove any old references to `strava-mcp-server` (without the `@r-huijts/` prefix).
+You should see a line like `time=… level=INFO msg="Starting Strava MCP Server v…"` and then nothing: the server is waiting for the client on stdin. Press Ctrl-D to exit. Common failures:
 
-## Step 3: Restart Claude Desktop
+- `command not found`: the binary is not on your `PATH`. `go install` puts it in `$(go env GOPATH)/bin`, usually `~/go/bin`.
+- The command is `go run ./cmd/strava-mcp`: this needs Go 1.25 or newer and only works with the repository as the working directory. The first run compiles the server; if that takes longer than the startup timeout, run `make build` once and change the command to `./bin/strava-mcp`.
 
-1. Quit Claude Desktop completely
-2. Reopen it
-3. The MCP server should start automatically
+Set `LOG_LEVEL=debug` in the server's `environment` for a verbose log.
 
-## Step 4: Test Manually
+## Step 3: Check the Client Log
 
-Test if the package works:
+OpenCode records the server's stderr. Look for the startup line; if it is missing, the process died before reaching the protocol, and the lines above it say why.
 
-```bash
-npx -y @r-huijts/strava-mcp-server
+## Step 4: Check the Tools
+
+Inside OpenCode, the tools are listed as `strava_<tool>`. If the server is connected but the assistant does not use them, check that a `permissions` entry does not deny them (`"strava_*"`), and run `/reload` to force a fresh tool list.
+
+## Common Problems
+
+### "Port 8111 is already in use"
+
+A connection attempt is still waiting for you, or another program uses the port. Finish the attempt, or choose another port with `STRAVA_AUTH_PORT` in the server's `environment`. When you forward the port over SSH, forward the one you chose.
+
+### "Connect my Strava account" returns a URL instead of opening a browser
+
+The server could not open a browser on the machine it runs on. Open the URL it gives you within five minutes. On a remote machine, forward the port first:
+
+```sh
+ssh -L 8111:localhost:8111 your-server
 ```
 
-You should see: "Starting Strava MCP Server v1.2.1..."
+If you cannot reach the port at all, run `strava-mcp setup-auth` in a terminal on the server; it needs no callback server.
 
-## Step 5: Check Claude Desktop Logs
+### "Missing Strava access token" / "Not connected"
 
-If it still doesn't work, check Claude Desktop's developer console for error messages.
+No credentials were found. Say "Connect my Strava account", or set the four `STRAVA_*` variables in the environment or in a `.env` file in the server's working directory. `strava-mcp check` shows which credentials the server found and whether Strava accepts them.
+
+### "requires a Strava subscription" / "Access denied"
+
+The Strava account lacks a subscription or a scope for that endpoint. Reconnecting asks for the full set of scopes.
+
+### Still Stuck
+
+- `go test ./...` in the repository runs the test suite, including the stdio smoke tests against a fresh build.
+- Open an issue with the output of `strava-mcp version`, `opencode mcp list` and the server's stderr. Remove tokens and secrets before sharing.
