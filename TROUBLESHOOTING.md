@@ -22,6 +22,7 @@ Ordered by what you see. Steps that name OpenCode apply to it specifically; the 
    You should see a line like `time=… level=INFO msg="Starting Strava MCP Server v…"` and then nothing: the server is waiting for the client on stdin. Press Ctrl-D to exit. Anything else is the error:
 
    - `command not found`: the binary is not on your `PATH`. `go install` puts it in `$(go env GOPATH)/bin`, usually `~/go/bin`.
+   - `go install …@latest` installs an old build, or fails, right after a release: the module proxy caches what `@latest` means, and the cache takes a while to expire. Pin the release instead — `go install github.com/m3ow-dev/strava-mcp/cmd/strava-mcp@v1.3.0` — which is served as soon as the tag exists.
    - `go install` ends with `module declares its path as: … but was required as: …`: the module path in the repository's `go.mod` does not match the address. The module is `github.com/m3ow-dev/strava-mcp`. To install from a checkout instead: `make install`.
    - The command is `go run ./cmd/strava-mcp`: this needs Go 1.25 or newer and only works with the repository as the working directory. The first run compiles the server; if that exceeds the startup timeout, run `make build` once and change the command to `./bin/strava-mcp`.
 
