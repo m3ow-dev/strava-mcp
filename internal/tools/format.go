@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/r-huijts/strava-mcp/internal/format"
-	"github.com/r-huijts/strava-mcp/internal/strava"
+	"github.com/m3ow-dev/strava-mcp/internal/format"
+	"github.com/m3ow-dev/strava-mcp/internal/strava"
 )
 
 // The TypeScript tools each carried private copies of these formatters; they

@@ -8,8 +8,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/r-huijts/strava-mcp/internal/serverinfo"
-	"github.com/r-huijts/strava-mcp/internal/tools"
+	"github.com/m3ow-dev/strava-mcp/internal/serverinfo"
+	"github.com/m3ow-dev/strava-mcp/internal/tools"
 )
 
 // Instructions is the guidance the server hands to clients during

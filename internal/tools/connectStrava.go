@@ -7,8 +7,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/r-huijts/strava-mcp/internal/auth"
-	"github.com/r-huijts/strava-mcp/internal/config"
+	"github.com/m3ow-dev/strava-mcp/internal/auth"
+	"github.com/m3ow-dev/strava-mcp/internal/config"
 )
 
 type connectStravaInput struct {

@@ -1,6 +1,6 @@
 package strava
 
-import "github.com/r-huijts/strava-mcp/internal/jsonx"
+import "github.com/m3ow-dev/strava-mcp/internal/jsonx"
 
 // Meta is the {id, resource_state} summary Strava embeds for the athlete and
 // activity an object belongs to.

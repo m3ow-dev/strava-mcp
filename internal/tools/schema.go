@@ -3,7 +3,7 @@ package tools
 import (
 	"github.com/google/jsonschema-go/jsonschema"
 
-	"github.com/r-huijts/strava-mcp/internal/jsonx"
+	"github.com/m3ow-dev/strava-mcp/internal/jsonx"
 )
 
 // This file is a small DSL for the JSON Schema of each tool's arguments. The

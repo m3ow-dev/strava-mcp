@@ -13,10 +13,10 @@ import (
 	"github.com/google/jsonschema-go/jsonschema"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/r-huijts/strava-mcp/internal/auth"
-	"github.com/r-huijts/strava-mcp/internal/config"
-	"github.com/r-huijts/strava-mcp/internal/serverinfo"
-	"github.com/r-huijts/strava-mcp/internal/strava"
+	"github.com/m3ow-dev/strava-mcp/internal/auth"
+	"github.com/m3ow-dev/strava-mcp/internal/config"
+	"github.com/m3ow-dev/strava-mcp/internal/serverinfo"
+	"github.com/m3ow-dev/strava-mcp/internal/strava"
 )
 
 // noInput is the argument type of tools that take none.

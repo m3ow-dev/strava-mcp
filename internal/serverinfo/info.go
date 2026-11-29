@@ -12,16 +12,17 @@ const (
 	// Name is the server name announced to MCP clients.
 	Name = "Strava MCP Server"
 	// PackageName is the Go module that provides the server.
-	PackageName = "github.com/r-huijts/strava-mcp"
-	// MCPName is the server's identifier in the MCP Registry.
-	MCPName = "io.github.r-huijts/strava-mcp"
+	PackageName = "github.com/m3ow-dev/strava-mcp"
+	// MCPName is the server's name in the naming scheme of the MCP Registry
+	// (io.github.<owner>/<repository>); the server is not registered there.
+	MCPName = "io.github.m3ow-dev/strava-mcp"
 	// WebsiteURL is the project's home page.
-	WebsiteURL = "https://github.com/r-huijts/strava-mcp"
+	WebsiteURL = "https://github.com/m3ow-dev/strava-mcp"
 )
 
 // Version is the server version. It is normally filled in from the module
 // version (go install module@vX.Y.Z) or at build time with
-// -ldflags "-X github.com/r-huijts/strava-mcp/internal/serverinfo.Version=X.Y.Z".
+// -ldflags "-X github.com/m3ow-dev/strava-mcp/internal/serverinfo.Version=X.Y.Z".
 var Version = ""
 
 // Info is the server metadata returned by the get-server-version tool.

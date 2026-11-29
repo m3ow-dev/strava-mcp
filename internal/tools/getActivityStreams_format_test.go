@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/r-huijts/strava-mcp/internal/strava"
+	"github.com/m3ow-dev/strava-mcp/internal/strava"
 )
 
 func TestFormatStreamDataCompact(t *testing.T) {

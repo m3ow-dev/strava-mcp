@@ -174,7 +174,7 @@ func TestGetServerVersion(t *testing.T) {
 	if err := json.Unmarshal([]byte(out), &v); err != nil {
 		t.Fatalf("version output is not JSON: %v", err)
 	}
-	if v["name"] != "Strava MCP Server" || v["version"] == "" || v["packageName"] == "" || v["mcpName"] != "io.github.r-huijts/strava-mcp" {
+	if v["name"] != "Strava MCP Server" || v["version"] == "" || v["packageName"] == "" || v["mcpName"] != "io.github.m3ow-dev/strava-mcp" {
 		t.Errorf("version = %v", v)
 	}
 }

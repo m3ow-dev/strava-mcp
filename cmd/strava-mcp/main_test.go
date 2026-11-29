@@ -33,7 +33,7 @@ func TestVersionAndHelp(t *testing.T) {
 	if err := run(context.Background(), []string{"version"}, strings.NewReader(""), &out, &bytes.Buffer{}); err != nil {
 		t.Fatal(err)
 	}
-	if !strings.HasPrefix(out.String(), "Strava MCP Server ") || !strings.Contains(out.String(), "(github.com/r-huijts/strava-mcp)") {
+	if !strings.HasPrefix(out.String(), "Strava MCP Server ") || !strings.Contains(out.String(), "(github.com/m3ow-dev/strava-mcp)") {
 		t.Errorf("version = %q", out.String())
 	}
 	out.Reset()

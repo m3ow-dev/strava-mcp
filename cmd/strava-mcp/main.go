@@ -20,12 +20,12 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/r-huijts/strava-mcp/internal/auth"
-	"github.com/r-huijts/strava-mcp/internal/config"
-	"github.com/r-huijts/strava-mcp/internal/mcpserver"
-	"github.com/r-huijts/strava-mcp/internal/serverinfo"
-	"github.com/r-huijts/strava-mcp/internal/strava"
-	"github.com/r-huijts/strava-mcp/internal/tools"
+	"github.com/m3ow-dev/strava-mcp/internal/auth"
+	"github.com/m3ow-dev/strava-mcp/internal/config"
+	"github.com/m3ow-dev/strava-mcp/internal/mcpserver"
+	"github.com/m3ow-dev/strava-mcp/internal/serverinfo"
+	"github.com/m3ow-dev/strava-mcp/internal/strava"
+	"github.com/m3ow-dev/strava-mcp/internal/tools"
 )
 
 const usage = `strava-mcp — Strava MCP server

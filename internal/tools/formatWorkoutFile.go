@@ -9,7 +9,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/r-huijts/strava-mcp/internal/format"
+	"github.com/m3ow-dev/strava-mcp/internal/format"
 )
 
 type formatWorkoutFileInput struct {

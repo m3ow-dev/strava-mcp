@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/r-huijts/strava-mcp/internal/format"
+	"github.com/m3ow-dev/strava-mcp/internal/format"
 )
 
 // Int is an int64 that decodes leniently: 42, 42.0 and "42" are all accepted,

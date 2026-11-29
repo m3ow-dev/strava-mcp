@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/r-huijts/strava-mcp/internal/strava"
+	"github.com/m3ow-dev/strava-mcp/internal/strava"
 )
 
 const mockLeaderboard = `{"effort_count":1500,"entry_count":3,"entries":[

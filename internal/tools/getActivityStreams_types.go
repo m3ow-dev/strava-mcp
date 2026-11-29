@@ -1,6 +1,6 @@
 package tools
 
-import "github.com/r-huijts/strava-mcp/internal/jsonx"
+import "github.com/m3ow-dev/strava-mcp/internal/jsonx"
 
 // The response documents of get-activity-streams. Field order matters: the
 // TypeScript server emitted plain object literals, and the Go structs below

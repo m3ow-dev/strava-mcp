@@ -1,5 +1,5 @@
 # strava-mcp: build and development tasks. Run `make` or `make help`.
-MODULE  := github.com/r-huijts/strava-mcp
+MODULE  := github.com/m3ow-dev/strava-mcp
 BINARY  := strava-mcp
 GO      ?= go
 # Version reported by the server: the nearest tag (without its "v"), or the

@@ -1,4 +1,4 @@
-module github.com/r-huijts/strava-mcp
+module github.com/m3ow-dev/strava-mcp
 
 go 1.25.0
 

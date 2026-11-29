@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/r-huijts/strava-mcp/internal/config"
+	"github.com/m3ow-dev/strava-mcp/internal/config"
 )
 
 // fakeStrava is a scripted Strava API for tests.

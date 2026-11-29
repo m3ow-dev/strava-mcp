@@ -8,8 +8,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/r-huijts/strava-mcp/internal/jsonx"
-	"github.com/r-huijts/strava-mcp/internal/strava"
+	"github.com/m3ow-dev/strava-mcp/internal/jsonx"
+	"github.com/m3ow-dev/strava-mcp/internal/strava"
 )
 
 var (
@@ -127,7 +127,8 @@ func (d *Deps) getActivityStreams(ctx context.Context, _ *mcp.CallToolRequest, i
 	if len(types) == 0 {
 		types = defaultStreamTypes
 	}
-	// Default resolution to 'low' for LLM-friendly payloads (issue #14).
+	// Default resolution to 'low' for LLM-friendly payloads (issue #14 of the
+	// original TypeScript project, where omitting it returned ~10,000 points).
 	// Callers who need more data pass resolution: 'medium' or 'high'.
 	resolution := "low"
 	if in.Resolution != nil && *in.Resolution != "" {

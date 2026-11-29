@@ -17,8 +17,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/r-huijts/strava-mcp/internal/config"
-	"github.com/r-huijts/strava-mcp/internal/strava"
+	"github.com/m3ow-dev/strava-mcp/internal/config"
+	"github.com/m3ow-dev/strava-mcp/internal/strava"
 )
 
 func TestPagesEscapeInterpolatedValues(t *testing.T) {

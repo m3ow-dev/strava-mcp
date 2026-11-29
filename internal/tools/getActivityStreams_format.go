@@ -4,9 +4,9 @@ import (
 	"math"
 	"strconv"
 
-	"github.com/r-huijts/strava-mcp/internal/format"
-	"github.com/r-huijts/strava-mcp/internal/jsonx"
-	"github.com/r-huijts/strava-mcp/internal/strava"
+	"github.com/m3ow-dev/strava-mcp/internal/format"
+	"github.com/m3ow-dev/strava-mcp/internal/jsonx"
+	"github.com/m3ow-dev/strava-mcp/internal/strava"
 )
 
 // The TypeScript implementation exported its stream helpers for unit tests;
